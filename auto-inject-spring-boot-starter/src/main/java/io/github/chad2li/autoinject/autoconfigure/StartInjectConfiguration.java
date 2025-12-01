@@ -1,4 +1,4 @@
-package io.github.chad2li.autoinject.core;
+package io.github.chad2li.autoinject.autoconfigure;
 
 import io.github.chad2li.autoinject.core.aop.AutoInjectAspect;
 import io.github.chad2li.autoinject.core.properties.DictAutoProperties;

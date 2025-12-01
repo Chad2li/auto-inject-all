@@ -1,13 +1,13 @@
 # 一、简介
 
-本项目继承自 `dict-auto`[Gitee](https://gitee.com/CodeinChad/dict-auto)|[Github](https://github.com/Chad2li/dict-auto)
+本项目地址 [Gitee](https://gitee.com/CodeinChad/auto-inject-all)|[Github](https://github.com/Chad2li/auto-inject-all)
 
 在项目开发过程中，会有一些数据转换的需要，比如：需要将字典code转为对应的字典值；
 将文件Id转为对应的文件信息； 订单关联的商品id需要转换为商品信息等。    
 通常的做法是使用关联表查询、或者先查询主数据再填充其他信息，然而这些方式通用性不强
 且有代码侵入性。    
-此项目应运而生。
-该项目通过反射解析到需要注入的属性，并根据匹配的策略获取对应的数据，再将数据填充到
+为此，本项目应运而生。
+本项目通过反射解析需要注入的属性，并根据匹配的策略获取对应的数据，再将数据填充到
 属性中。    
 
 如下代码，`promotionName`是通过`promotionId`查询活动数据，并将活动名称自动填充
@@ -94,22 +94,11 @@ public class PromotionDto {
 }
 ```
 
-上述3步即可在全局实现根据`promotionId`自动注入`promotionName`。
+自定义策略需要实现`AutoInjectStrategy`，并实现两个方法：
 
-# 三、更多功能
-## 3.1 自定义注解
-## 3.2 自定义key
-## 3.3 额外操作
-## 3.4 targetSpel
-
-# 四、字典
-
-
-所有的策略都需要实现`AutoInjectStrategy`，实现两个方法：
-
-- strategy:    
-  需要与`InjectPromotionName`注解上`@Inject#strategy()`值一致，才能找到对应的数据获取策略
-- list:    
+- strategy():    
+  需要与`InjectPromotionName`注解上`@Inject#strategy()`值一致，才能匹配到正确的数据获取策略
+- list():    
   批量获取数值映射结果集的方法
 
 其中四个泛型的含义为：
@@ -123,9 +112,19 @@ public class PromotionDto {
 - A:  
   第4个泛型，标明对应的属性注解`InjectPromotionName`
 
-通常情况下，我们只需要根据id查询，实现`userFillQuery`方法，并返回`false`；并实现`list(Set<Id> idSet)`
-方法，即可实现简单的id查询。    
+通常情况下，我们只需要根据id查询，实现`list(Set<Id> idSet)`方法，即可实现简单的id查询。    
 为避免大数据量导致查询失败，需要分批查询，防止一次查询过多数据。
+
+上述3步即可在全局实现根据`promotionId`自动注入`promotionName`。
+
+# 三、更多功能
+## 3.1 自定义注解
+## 3.2 自定义key
+## 3.3 额外操作
+## 3.4 targetSpel
+
+# 四、字典
+
 
 ## 通用实现
 
@@ -180,20 +179,25 @@ VALUES
  ```
 
 ### 版本记录
-- 1.0.0 chad 2023-09-15     
-  自动注入数据    
-  更新README
-- 1.0.3 chad 2024-11-11    
-  发布all
-- 1.0.4 chad 2024-11-20    
-  取消自动启动
-- 1.0.6 chad 2024-11-21    
-  兼容hutool版本
+- 2.1.0 chad 2025-08-21    
+  支持属性自覆盖
+  独立 auto-inject-spring-boot-starter 模块
 - 2.0.0 chad 2025-05-21
   去除hutool依赖     
   使用SPEL注入字段    
   解析结果映射对象，填充时不再解析
+- 1.0.6 chad 2024-11-21    
+  兼容hutool版本
+- 1.0.4 chad 2024-11-20    
+  取消自动启动
+- 1.0.3 chad 2024-11-11    
+    发布all
+- 1.0.0 chad 2023-09-15     
+  自动注入数据    
+  更新README    
 
 ### 后续计划
 - 支持缓存解析结果，相同对象不重复解析，支持动态对象
+- 支持循环注入
+- `targetSpel`支持结构化层级路径
 

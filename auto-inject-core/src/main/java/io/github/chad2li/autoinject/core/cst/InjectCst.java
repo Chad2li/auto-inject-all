@@ -18,23 +18,31 @@ public class InjectCst {
      * 字典默认的 parentId
      */
     public static final String DEFAULT_PARENT_ID = "0";
-
+//
+//    /**
+//     * 字典ID属性后缀
+//     */
+//    public static final String FIELD_DICT_ID_SUFFIX = "Id";
+//    /**
+//     * 字典项属性后缀
+//     */
+//    public static final String FIELD_DICT_ITEM_SUFFIX = "Item";
     /**
-     * 字典ID属性后缀
-     */
-    public static final String FIELD_DICT_ID_SUFFIX = "Id";
-    /**
-     * 字典项属性后缀
-     */
-    public static final String FIELD_DICT_ITEM_SUFFIX = "Item";
-    /**
-     * 注入源属性名称
+     * 属性名：fromField
      */
     public static final String FROM_FIELD_NAME = "fromField";
     /**
-     * targetField提取值的spel
+     * 属性名：targetSpel
      */
     public static final String TARGET_SPEL_NAME = "targetSpel";
+    /**
+     * 属性名：override
+     */
+    public static final String OVERRIDE_NAME = "override";
+    /**
+     * 属性名：setNull
+     */
+    public static final String SET_NULL_NAME = "setNull";
     /**
      * 解析时root
      */

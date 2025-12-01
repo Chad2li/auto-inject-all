@@ -36,4 +36,17 @@ public @interface Inject {
      * </pre>
      */
     String targetSpel() default "";
+
+    /**
+     * 当目标属性有值时：true覆盖；false不覆盖
+     */
+    boolean override() default false;
+
+    /**
+     * 当映射的值为null时：false不执行setter；true执行setter
+     * <p>
+     * 只有当override=true时，setNull=true才有意义，用于null覆盖原有的值
+     * </p>
+     */
+    boolean setNull() default false;
 }

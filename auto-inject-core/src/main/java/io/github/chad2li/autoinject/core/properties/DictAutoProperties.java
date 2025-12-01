@@ -19,16 +19,6 @@ public class DictAutoProperties {
      * 默认的 parentId 值，通常为根级id或code
      */
     private String defaultParentId;
-    /**
-     * 默认的 dictId 属性名后缀，用于计算被注入字典值的属性名
-     */
-    private String dictIdSuffix;
-    /**
-     * 默认的 dictItem 属性名后缀，用于计算被注入字典值的属性名
-     * 如 dictIdSuffix = DictId, dictItemSuffix = DictItem，
-     * genderDictId 的字典值名称则为 genderDictItem
-     */
-    private String dictItemSuffix;
 
     public void setDefaultParentId(String defaultParentId) {
         if (StrUtil.isEmpty(defaultParentId)) {
@@ -37,23 +27,7 @@ public class DictAutoProperties {
         this.defaultParentId = defaultParentId;
     }
 
-    public void setDictIdSuffix(String dictIdSuffix) {
-        if (StrUtil.isEmpty(dictIdSuffix)) {
-            return;
-        }
-        this.dictIdSuffix = dictIdSuffix;
-    }
-
-    public void setDictItemSuffix(String dictItemSuffix) {
-        if (StrUtil.isEmpty(dictItemSuffix)) {
-            return;
-        }
-        this.dictItemSuffix = dictItemSuffix;
-    }
-
     public DictAutoProperties() {
         this.defaultParentId = InjectCst.DEFAULT_PARENT_ID;
-        this.dictIdSuffix = InjectCst.FIELD_DICT_ID_SUFFIX;
-        this.dictItemSuffix = InjectCst.FIELD_DICT_ITEM_SUFFIX;
     }
 }
