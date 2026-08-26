@@ -6,7 +6,7 @@
     <parent>
         <groupId>io.github.chad2li</groupId>
         <artifactId>auto-inject-all</artifactId>
-        <version>2.1.0</version>
+        <version>2.1.1</version>
     </parent>
 
     <artifactId>auto-inject-dict-demo</artifactId>
@@ -34,12 +34,12 @@
         <dependency>
             <groupId>io.github.chad2li</groupId>
             <artifactId>auto-inject-spring-boot-starter</artifactId>
-            <version>2.1.0</version>
+            <version>2.1.1</version>
         </dependency>
         <dependency>
             <groupId>io.github.chad2li</groupId>
             <artifactId>auto-inject-dict</artifactId>
-            <version>2.1.0</version>
+            <version>2.1.1</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
