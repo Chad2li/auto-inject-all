@@ -1,7 +1,7 @@
 package io.github.chad2li.autoinject.dict.strategy;
 
 import io.github.chad2li.autoinject.core.dto.InjectKey;
-import io.github.chad2li.autoinject.core.properties.DictAutoProperties;
+import io.github.chad2li.autoinject.dict.properties.DictAutoProperties;
 import io.github.chad2li.autoinject.core.strategy.AutoInjectStrategy;
 import io.github.chad2li.autoinject.core.util.CollUtil;
 import io.github.chad2li.autoinject.core.util.ToolUtil;
@@ -55,7 +55,6 @@ public abstract class DictInjectStrategy<Id>
         }
         // 1. 获取所有type
         Set<String> typeSet = new HashSet<>(injectKeys.size());
-        String type;
         for (InjectKey<InjectDict, Id> key : injectKeys) {
             typeSet.add(key.getAnno().type());
         }
@@ -64,6 +63,12 @@ public abstract class DictInjectStrategy<Id>
         // 3. 转 map
         return valueList.stream().collect(Collectors.toMap(it -> DictInjectUtil.dictKey(it.getType(),
                 it.getParentId(), it.getId()), Function.identity()));
+    }
+
+    @Override
+    public boolean useFullQuery() {
+        // 使用 full list
+        return true;
     }
 
     /**

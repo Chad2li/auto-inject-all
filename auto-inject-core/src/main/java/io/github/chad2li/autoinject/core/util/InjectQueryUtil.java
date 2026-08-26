@@ -90,11 +90,14 @@ public class InjectQueryUtil {
             return;
         }
         // 有注解
+        // 有值且不覆盖
         if (null != currFieldValue) {
-            // targetField 有值不覆盖
-            log.debug("inject target field has value, {}.{} value:{}",
-                    ClassUtil.getClass(currObj), currField.getName(), currFieldValue);
-            return;
+            if (!InjectUtil.override(injectAnno)) {
+                // targetField 有值且不覆盖
+                log.debug("inject target field has value, {}.{} value:{}",
+                        ClassUtil.getClass(currObj), currField.getName(), currFieldValue);
+                return;
+            }
         }
         String thisStrategy = InjectUtil.strategy(injectAnno);
         if (StrUtil.isEmpty(thisStrategy)) {
@@ -278,7 +281,7 @@ public class InjectQueryUtil {
      * @since 1 by chad at 2023/8/25
      */
     private static String getFromFieldName(Annotation anno, String currFieldName) {
-        String fromField = null;
+        String fromField;
         if (anno instanceof Inject) {
             // 本身就是 inject
             fromField = ((Inject) anno).fromField();
@@ -289,12 +292,8 @@ public class InjectQueryUtil {
         if (StrUtil.isNotEmpty(fromField)) {
             return fromField.trim();
         }
-        // todo 配置, 自动拼接 - chad
-        int suffixIndex = currFieldName.indexOf(InjectCst.FIELD_DICT_ITEM_SUFFIX);
-        if (suffixIndex > 0) {
-            currFieldName = currFieldName.substring(0, suffixIndex);
-        }
-        return currFieldName + InjectCst.FIELD_DICT_ID_SUFFIX;
+        // 未配置，则从自身获取
+        return currFieldName;
     }
 
     /**

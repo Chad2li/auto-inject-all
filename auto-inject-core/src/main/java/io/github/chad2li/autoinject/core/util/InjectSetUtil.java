@@ -97,9 +97,13 @@ public class InjectSetUtil {
         }
 
         if (null == injectValue) {
-            log.info("not found inject value, {}.{}, value:{}", ClassUtil.getClass(injectKey.getObj()),
-                    injectKey.getTargetField().getName(), injectKey.getFromFieldValue());
-            return;
+            if (!InjectUtil.setNull(injectKey.getAnno())) {
+                // 映射值为null，且null不执行的setter
+                log.debug("not found inject value, {}.{}, value:{}",
+                        ClassUtil.getClass(injectKey.getObj()),
+                        injectKey.getTargetField().getName(), injectKey.getFromFieldValue());
+                return;
+            }
         }
 
         ReflectUtil.setFieldValue(injectKey.getObj(), injectKey.getTargetField(), injectValue);

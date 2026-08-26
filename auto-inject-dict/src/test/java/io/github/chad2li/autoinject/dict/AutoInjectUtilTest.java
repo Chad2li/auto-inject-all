@@ -3,7 +3,7 @@ package io.github.chad2li.autoinject.dict;
 import io.github.chad2li.autoinject.core.annotation.Inject;
 import io.github.chad2li.autoinject.core.cst.InjectCst;
 import io.github.chad2li.autoinject.core.dto.InjectKey;
-import io.github.chad2li.autoinject.core.properties.DictAutoProperties;
+import io.github.chad2li.autoinject.dict.properties.DictAutoProperties;
 import io.github.chad2li.autoinject.core.strategy.AutoInjectStrategy;
 import io.github.chad2li.autoinject.core.util.InjectQueryUtil;
 import io.github.chad2li.autoinject.core.util.InjectSetUtil;
@@ -41,16 +41,52 @@ public class AutoInjectUtilTest {
 
     private DictInjectStrategy dictInjectStrategy;
 
-    private AutoInjectStrategy schoolStrategy;
+    private AutoInjectStrategy schoolStrategy  = new AutoInjectStrategy<Long, Long, SchoolDemo, Inject>() {
+        @Override
+        public String strategy() {
+            return SCHOOL_STRATEGY_NAME;
+        }
+
+        @Override
+        public boolean useFullQuery() {
+            return false;
+        }
+
+        @Override
+        public Map<Long, SchoolDemo> list(Set<Long> longs) {
+            Map<Long, SchoolDemo> map = new HashMap<>(1);
+            map.put(11L, new SchoolDemo(11L, "测试学校-11"));
+            return map;
+        }
+    };;
+    private AutoInjectStrategy overrideStrategy = new AutoInjectStrategy<String, String, String,
+            Inject>() {
+        @Override
+        public String strategy() {
+            return OVERRIDE_STRATEGY_NAME;
+        }
+
+        @Override
+        public boolean useFullQuery() {
+            return false;
+        }
+
+        @Override
+        public Map<String, String> list(Set<String> longs) {
+            Map<String, String> map = new HashMap<>(1);
+            map.put("1", "1-value");
+            return map;
+        }
+    };;
 
     private static final String SCHOOL_STRATEGY_NAME = "SCHOOL";
+
+    private static final String OVERRIDE_STRATEGY_NAME = "override";
 
     @Before
     public void before() {
         dictProps = new DictAutoProperties();
         dictProps.setDefaultParentId(InjectCst.DEFAULT_PARENT_ID);
-        dictProps.setDictIdSuffix(InjectCst.FIELD_DICT_ID_SUFFIX);
-        dictProps.setDictItemSuffix(InjectCst.FIELD_DICT_ITEM_SUFFIX);
         dictInjectStrategy = new DictInjectStrategy() {
             @Override
             public List<DictItem> list(String... type) {
@@ -62,24 +98,7 @@ public class AutoInjectUtilTest {
                 return null;
             }
         };
-        schoolStrategy = new AutoInjectStrategy<Long, Long, SchoolDemo, Inject>() {
-            @Override
-            public String strategy() {
-                return SCHOOL_STRATEGY_NAME;
-            }
 
-            @Override
-            public boolean useFullQuery() {
-                return false;
-            }
-
-            @Override
-            public Map<Long, SchoolDemo> list(Set<Long> longs) {
-                Map<Long, SchoolDemo> map = new HashMap<>(1);
-                map.put(11L, new SchoolDemo(11L, "测试学校-11"));
-                return map;
-            }
-        };
         DictAutoProperties dictProps = new DictAutoProperties();
         ReflectUtil.setFieldValue(dictInjectStrategy, "dictProps", dictProps);
     }
@@ -101,6 +120,7 @@ public class AutoInjectUtilTest {
         // 2.
         InjectSetUtil.setInjectValue(injectKeys, dictMap(), dictInjectStrategy);
         InjectSetUtil.setInjectValue(injectKeys, schoolStrategy.list(injectKeys), schoolStrategy);
+        InjectSetUtil.setInjectValue(injectKeys, overrideStrategy.list(injectKeys), overrideStrategy);
         assertDemo(demo);
         // - list
         assertDemo(demo.getList().get(0));
@@ -120,6 +140,8 @@ public class AutoInjectUtilTest {
         Assert.assertEquals("杭州", demo.getCityDict().getName());
         Assert.assertEquals("测试学校-11", demo.schoolName);
         Assert.assertNull(demo.getRoleItem());
+        Assert.assertEquals(demo.getOverrideValue(), "1-value");
+        Assert.assertNull(demo.getNullValue());
     }
 
 
@@ -168,6 +190,8 @@ public class AutoInjectUtilTest {
         demoVo.role = "Normal";
         demoVo.schoolId = 11L;
         demoVo.self = demoVo;
+        demoVo.overrideValue = "1";
+        demoVo.nullValue = "2";
         if (!isRoot) {
             return demoVo;
         }
@@ -195,7 +219,7 @@ public class AutoInjectUtilTest {
         @Getter
         private String genderId;
         @Getter
-        @InjectDict(type = "gender")
+        @InjectDict(type = "gender", fromField = "genderId")
         private DictItem<String> genderItem;
         @Getter
         private String province;
@@ -227,6 +251,14 @@ public class AutoInjectUtilTest {
         // 测试循环
         @Getter
         private DemoVo self;
+        // 属性覆盖
+        @Getter
+        @Inject(strategy = OVERRIDE_STRATEGY_NAME, override = true)
+        private String overrideValue;
+        // null覆盖
+        @Getter
+        @Inject(strategy = OVERRIDE_STRATEGY_NAME, override = true, setNull = true)
+        private String nullValue;
 
         public void setGenderId(String genderId) {
             this.genderId = genderId;
