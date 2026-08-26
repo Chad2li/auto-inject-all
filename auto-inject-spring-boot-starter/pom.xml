@@ -10,7 +10,15 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>auto-inject-spring-boot-starter</artifactId>
+    <artifactId>auto-inject-spring-bot-start</artifactId>
+    <packaging>jar</packaging>
+    <name>${project.artifactId}</name>
+    <description>auto injection for spring boot</description>
+    <url>https://github.com/chad2li/${project.parent.artifactId}</url>
+
+    <build>
+        <finalName>${project.artifactId}-${project.version}</finalName>
+    </build>
 
     <dependencies>
 
