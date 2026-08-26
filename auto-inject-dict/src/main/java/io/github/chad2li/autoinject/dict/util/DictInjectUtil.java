@@ -1,6 +1,6 @@
 package io.github.chad2li.autoinject.dict.util;
 
-import io.github.chad2li.autoinject.core.properties.DictAutoProperties;
+import io.github.chad2li.autoinject.dict.properties.DictAutoProperties;
 import io.github.chad2li.autoinject.core.util.ReflectUtil;
 import io.github.chad2li.autoinject.core.util.StrUtil;
 import io.github.chad2li.autoinject.core.util.ToolUtil;

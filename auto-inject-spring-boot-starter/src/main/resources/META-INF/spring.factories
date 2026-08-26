@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.chad2li.autoinject.autoconfigure.StartInjectConfiguration,\
+  io.github.chad2li.autoinject.autoconfigure.StartDictInjectConfiguration

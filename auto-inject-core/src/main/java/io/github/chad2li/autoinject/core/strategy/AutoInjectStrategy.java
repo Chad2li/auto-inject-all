@@ -39,7 +39,7 @@ public interface AutoInjectStrategy<Key, Id, Value, A extends Annotation>
      * @since 1 by chad at 2025/5/22
      */
     default boolean useFullQuery() {
-        return true;
+        return false;
     }
 
     /**
